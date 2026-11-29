@@ -281,7 +281,7 @@
 		padding: 0 var(--gutter) 20px;
 		opacity: 0.3;
 		font-size: 12.5px;
-		font-weight: var(--fw-regular); /* 450 */
+		font-weight: var(--fw-regular);
 		letter-spacing: 0;
 		text-transform: none;
 		text-align: center;
@@ -293,7 +293,7 @@
 
 	.lead {
 		white-space: pre-line;
-		font-weight: 450;
+		font-weight: var(--fw-regular);
 	}
 
 	/* English text block: a quieter lead (capitalized, not uppercase) and a
@@ -321,7 +321,7 @@
 	}
 
 	.body:lang(ja) {
-		font-weight: 450;
+		font-weight: var(--fw-regular);
 	}
 
 	/* The Japanese lead keeps its Latin words as written (no uppercase). */

@@ -142,7 +142,6 @@
 		eyebrow={aside.eyebrow}
 		title={aside.title}
 		scope={aside.scope}
-		displayTitle={aside.displayTitle}
 		inert={ui.menuOpen}
 	/>
 {/if}

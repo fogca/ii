@@ -53,7 +53,7 @@
 
 	.title {
 		margin-bottom: 64px;
-		font-weight: 550;
+		font-weight: var(--fw-medium);
 	}
 
 	section + section {

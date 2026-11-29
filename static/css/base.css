@@ -19,7 +19,7 @@
 
 /* ---------------------------------------------------------------------
    Font faces
-   Humorist (II's Latin face; renamed from Ango, here 2026-11-28, and from
+   Humorist (II's Latin face until Gigi Sans, now its fallback; renamed from Ango, here 2026-11-28, and from
    Elio before that, 2026-10-03: files were Elio-VF##.woff2 up to VF21 and
    Ango-VF##.woff2 up to VF55 — the notes below keep the numbers) ships 175 characters as of VF31 (2026-10-28):
    A–Z, a–z, 0–9, accents, ¥ (VF17), – (VF19) and, new in VF27, 24
@@ -36,6 +36,17 @@
    2026-11-04) was taken back out the same week — Humorist leads again.
    Bump ?v= here AND in app.html's preload when a font file changes.
    --------------------------------------------------------------------- */
+/* Gigi Sans (VF11, wght 100–900, 400 = Regular): II's Latin face since
+   2026-11-29. What it doesn't ship (Æ Ø Œ and a few others) falls back
+   per glyph to Humorist, which the Type page also sets as its specimen. */
+@font-face {
+	font-family: 'Gigi Sans';
+	src: url('/fonts/GigiSans-VF11.woff2?v=11') format('woff2-variations');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 @font-face {
 	font-family: 'Humorist';
 	src: url('/fonts/Humorist-VF55.woff2?v=55') format('woff2-variations');
@@ -48,17 +59,6 @@
 	font-family: 'Norma by AUGUST.tf VF09';
 	src: url('/fonts/Norma-VF09.woff2?v=09') format('woff2');
 	font-weight: 1 950;
-	font-style: normal;
-	font-display: swap;
-}
-
-/* Gigi Sans, the static Regular (VF06): the work pages' titles only, set in
-   capitals (Aside.svelte). Declared over every weight, so any weight asked
-   for gets it (no faux bold). */
-@font-face {
-	font-family: 'Gigi Sans Regular';
-	src: url('/fonts/GigiSans-Regular-VF06.woff2') format('woff2');
-	font-weight: 1 1000;
 	font-style: normal;
 	font-display: swap;
 }
@@ -78,8 +78,8 @@
 	--color-accent: #43439d; /* About page background (PC) */
 
 	/* Type stacks */
-	--font-en: 'Humorist', 'Norma by AUGUST.tf VF09', 'Helvetica Neue', Arial, sans-serif;
-	--font-ja: 'Humorist', 'Norma by AUGUST.tf VF09', 'Ishii Gothic M', TazuganeGothicStdN-Book,
+	--font-en: 'Gigi Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Helvetica Neue', Arial, sans-serif;
+	--font-ja: 'Gigi Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Ishii Gothic M', TazuganeGothicStdN-Book,
 		'TazuganeGothicStdN-Book', 'Tazugane Gothic StdN', 'Tazugane Gothic', 'Hiragino Sans',
 		'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 

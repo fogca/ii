@@ -7,17 +7,13 @@
 		eyebrow = '',
 		title = '',
 		scope = '',
-		displayTitle = false,
 		inert = false
 	}: {
 		eyebrow?: string;
 		title?: string;
 		scope?: string;
-		/** A work's name: set in the display face, in capitals. */
-		displayTitle?: boolean;
 		inert?: boolean;
 	} = $props();
-
 </script>
 
 <!-- PC: the fixed left panel ("header" column) carrying the page title and
@@ -30,7 +26,7 @@
 			{#if eyebrow}<p class="eyebrow t-eyebrow">{eyebrow}</p>{/if}
 			<!-- The "PJ: " / "Scope: " labels are real text (shown only in the
 			     moved block) so a work page can split them into letters too. -->
-			<h1 class="title t-title" class:is-display={displayTitle}><span class="label">{'PJ: '}</span>{title}</h1>
+			<h1 class="title t-title"><span class="label">{'PJ: '}</span>{title}</h1>
 			{#if scope}<p class="scope"><span class="label">{'Scope: '}</span>{scope}</p>{/if}
 		</div>
 	{/key}
@@ -84,15 +80,10 @@
 		   "MOKUSEKI / FURNITURE"); CMS titles have no break of their own, so
 		   a ~9-character measure + balance reproduces that. */
 		max-width: 9.6em;
-		font-weight: 550;
+		font-weight: var(--fw-medium);
 		line-height: 1.15; /* over :lang(ja)'s 1.8, which the page's language sets */
 		white-space: pre-line;
 		text-wrap: balance;
-	}
-
-	.title.is-display {
-		font-family: 'Gigi Sans Regular', var(--font-ja);
-		text-transform: uppercase;
 	}
 
 	/* PC (Figma 79:154): fixed 455/1440-wide panel; title vertically
