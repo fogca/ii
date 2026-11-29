@@ -93,7 +93,7 @@
 	--fw-eyebrow: var(--fw-regular); /* Figma SP: Humorist Regular 10px */
 
 	/* Tracking */
-	--tracking-title: 0.05em; /* all uppercase display text */
+	--tracking-title: 0.02em; /* all uppercase display text */
 	--tracking-body: 0.01em;
 
 	/* Type scale (SP) */
@@ -276,7 +276,7 @@ h6 {
    --------------------------------------------------------------------- */
 
 /* Uppercase display text — eyebrows, section heads.
-   5% tracking + uppercase per the II type rule. */
+   2% tracking (Gigi Sans VF17 carries its own) + uppercase. */
 .t-eyebrow,
 .t-subtitle {
 	text-transform: uppercase;
@@ -325,8 +325,19 @@ h6 {
 :lang(ja) {
 	font-family: var(--font-ja);
 	line-height: var(--lh-ja);
-	letter-spacing: 0.02em;
+	letter-spacing: 0em;
 	font-feature-settings: 'palt' 1;
+}
+
+/* Uppercase titles keep their tracking on the Japanese display too: <html>
+   is lang="ja" there, and the rule above would take it off. Text marked
+   Japanese itself (lang="ja") stays at 0. */
+:is(.t-eyebrow, .t-subtitle):not([lang='ja']) {
+	letter-spacing: var(--tracking-title);
+}
+
+:is(.t-eyebrow, .t-subtitle):not([lang='ja']) * {
+	letter-spacing: inherit;
 }
 
 /* ---------------------------------------------------------------------
