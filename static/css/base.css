@@ -36,12 +36,14 @@
    2026-11-04) was taken back out the same week — Humorist leads again.
    Bump ?v= here AND in app.html's preload when a font file changes.
    --------------------------------------------------------------------- */
-/* Gigi Sans (VF11, wght 100–900, 400 = Regular): II's Latin face since
-   2026-11-29. What it doesn't ship (Æ Ø Œ and a few others) falls back
-   per glyph to Humorist, which the Type page also sets as its specimen. */
+/* Gigi Sans (VF17, wght 100–900, 400 = Regular): II's Latin face since
+   2026-11-29. VF17 sets every glyph 30 units wider than VF11 did (about
+   letter-spacing .03em, baked in) and adds Æ Ø Œ æ ø œ. What it doesn't
+   ship falls back per glyph to Humorist, which the Type page also sets as
+   its specimen. */
 @font-face {
 	font-family: 'Gigi Sans';
-	src: url('/fonts/GigiSans-VF11.woff2?v=11') format('woff2-variations');
+	src: url('/fonts/GigiSans-VF17.woff2?v=17') format('woff2-variations');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
