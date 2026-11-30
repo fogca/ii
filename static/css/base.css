@@ -36,8 +36,9 @@
    2026-11-04) was taken back out the same week — Humorist leads again.
    Bump ?v= here AND in app.html's preload when a font file changes.
    --------------------------------------------------------------------- */
-/* Gigi Sans (VF22, wght 100–900, 400 = Regular): II's Latin face since
-   2026-11-29. VF22 (11-30) spaces each weight its own way (Regular about
+/* Gigi Sans (VF24, wght 100–900, 400 = Regular): II's Latin face since
+   2026-11-29. VF24 (11-30) evens out the Black lowercase fit and reworks
+   the ligatures (gy ry dropped, TTF added, every join flush). VF22 (11-30) spaces each weight its own way (Regular about
    -.015em tighter than VF21, Black -.03em, Thin +.01em) and adds tabular
    figures, case forms and ligatures (standard ones on by default; browsers
    leave them out where letter-spacing is not 0). VF21 (11-30) has seven
@@ -47,7 +48,7 @@
    its specimen. */
 @font-face {
 	font-family: 'Gigi Sans';
-	src: url('/fonts/GigiSans-VF22.woff2?v=22') format('woff2-variations');
+	src: url('/fonts/GigiSans-VF24.woff2?v=24') format('woff2-variations');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;

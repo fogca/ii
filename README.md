@@ -33,4 +33,4 @@ npm run dev            # http://localhost:3300
 | `src/lib/components` | Header, Menu, Aside (left panel / page head), SiteFooter (SP), Opening, Masonry, Media, Logo |
 | `src/lib/js/works.ts` | microCMS `works` → page data |
 | `static/css/base.css` | tokens, reset, type primitives |
-| `static/fonts` | Gigi Sans VF22 (Latin), Humorist VF55 (fallback, and the Type page's specimen; formerly Ango, Elio), Norma VF09 (last Latin fallback) |
+| `static/fonts` | Gigi Sans VF24 (Latin), Humorist VF55 (fallback, and the Type page's specimen; formerly Ango, Elio), Norma VF09 (last Latin fallback) |
