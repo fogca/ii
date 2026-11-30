@@ -91,11 +91,11 @@
 		'TazuganeGothicStdN-Book', 'Tazugane Gothic StdN', 'Tazugane Gothic', 'Hiragino Sans',
 		'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 
-	/* Weights — one weight site-wide: 450 (2026-11-30; the font's own
-	   Regular instance sits at 400). Medium is kept as a token so emphasis
-	   can come back in one place.
+	/* Weights — one weight site-wide: Regular = 400, the font's own Regular
+	   instance (2026-11-30). Medium is kept as a token so emphasis can come
+	   back in one place.
 	   Single source of truth: components never hardcode a wght. */
-	--fw-regular: 450;
+	--fw-regular: 400;
 	--fw-medium: var(--fw-regular);
 	--fw-eyebrow: var(--fw-regular); /* Figma SP: Humorist Regular 10px */
 
@@ -201,6 +201,8 @@ body {
 	color: var(--color-text);
 	font-family: var(--font-en);
 	font-weight: var(--fw-regular);
+	/* Pins the axis itself; it wins over font-weight in every descendant. */
+	font-variation-settings: 'wght' var(--fw-regular);
 	font-size: var(--fs-body);
 	line-height: var(--lh-body);
 	letter-spacing: var(--tracking-body);

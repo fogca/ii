@@ -375,6 +375,8 @@
 	}
 
 	.tester {
+		/* Undo the site-wide axis pin so the weight slider (font-weight) works. */
+		font-variation-settings: normal;
 		width: 100%;
 		outline: none;
 		text-align: center;
