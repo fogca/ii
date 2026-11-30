@@ -90,11 +90,12 @@
 		'TazuganeGothicStdN-Book', 'Tazugane Gothic StdN', 'Tazugane Gothic', 'Hiragino Sans',
 		'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 
-	/* Weights — one weight site-wide, 400 (2026-11-08); Medium is kept as
-	   a token (it was 550) so emphasis can come back in one place.
+	/* Weights — one weight site-wide: 450 (2026-11-30; the font's own
+	   Regular instance sits at 400). Medium is kept as a token so emphasis
+	   can come back in one place.
 	   Single source of truth: components never hardcode a wght. */
-	--fw-regular: 400;
-	--fw-medium: 400;
+	--fw-regular: 450;
+	--fw-medium: var(--fw-regular);
 	--fw-eyebrow: var(--fw-regular); /* Figma SP: Humorist Regular 10px */
 
 	/* Tracking */
