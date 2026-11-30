@@ -4,171 +4,25 @@
 	let { data } = $props();
 	const work = $derived(data.work);
 
-	// PC: once the page is scrolled, the left panel's title block (Aside.svelte)
-	// is reset at the panel's top left — eyebrow, "PJ: title", "Scope: …"
-	// stacked small — and the work's text (lead + body) fades in below. The
-	// change is a letter cascade, not a move: the letters drop away one after
-	// another, the layout switches, and they drop in again at the new place.
-	// It plays on a throwaway layer of single letters placed over the real
-	// heading's glyphs (see overlayOf), which is hidden meanwhile and never
-	// re-written — Svelte's DOM and the type's kerning stay intact. SP keeps the text in the flow. Works
-	// without text keep the title where it is.
+	// PC: once the page is scrolled, the left panel drops its title block
+	// (Aside.svelte) and shows the work's text (lead + body) instead. The
+	// two switch at once, with no animation. SP keeps the text in the flow.
+	// Works without text keep the title where it is.
 	const SWAP_AFTER = 80; // px of scroll
-	const DROP = '0.12em'; // how far each letter travels
-	const OUT_MS = 380;
-	const IN_MS = 620;
-	const STEP_MS = 18; // stagger per letter…
-	const STAGGER_MAX_MS = 420; // …squeezed so a long title stays brisk
-	const TEXT_OUT_MS = 400; // = the .text fade-out below; going back, the text leaves first
-	const PC_QUERY = '(min-width: 1024px)';
-
-	/** Letters laid exactly over `head`'s rendered glyphs, in its current
-	    layout: each character's box is measured on the real heading (a Range
-	    per character — so kerning, tracking and line breaks are the type's
-	    own) and a lone glyph is placed there in a fixed layer above it.
-	    Splitting the heading into spans instead lost kerning pairs (AT, PA…),
-	    and the letters shuffled sideways when the real heading came back. */
-	const overlayOf = (head: HTMLElement) => {
-		// The layer copies the head's own box AND transform (the centered
-		// block sits at a fractional translateY(-50%)), so the glyphs snap
-		// to the pixel grid exactly as the real ones do; letters are placed
-		// relative to it.
-		const layer = document.createElement('div');
-		layer.setAttribute('aria-hidden', 'true');
-		layer.className = 'aside-letters';
-		const hs = getComputedStyle(head);
-		Object.assign(layer.style, {
-			position: 'absolute',
-			left: `${head.offsetLeft}px`,
-			top: `${head.offsetTop}px`,
-			width: `${head.offsetWidth}px`,
-			height: `${head.offsetHeight}px`,
-			transform: hs.transform,
-			transformOrigin: hs.transformOrigin,
-			pointerEvents: 'none'
-		});
-		const box = head.getBoundingClientRect();
-		const letters: HTMLElement[] = [];
-		const range = document.createRange();
-		const walker = document.createTreeWalker(head, NodeFilter.SHOW_TEXT);
-		while (walker.nextNode()) {
-			const node = walker.currentNode as Text;
-			const parent = node.parentElement;
-			if (!parent || !parent.getClientRects().length) continue; // display: none
-			const cs = getComputedStyle(parent);
-			let opacity = 1;
-			for (let el: HTMLElement | null = parent; el && el !== head.parentElement; el = el.parentElement) {
-				opacity *= parseFloat(getComputedStyle(el).opacity);
-			}
-			const upper = cs.textTransform === 'uppercase';
-			for (let i = 0; i < node.data.length; i++) {
-				const char = node.data[i];
-				if (/\s/.test(char)) continue;
-				range.setStart(node, i);
-				range.setEnd(node, i + 1);
-				const r = range.getBoundingClientRect();
-				if (!r.width && !r.height) continue;
-				const letter = document.createElement('span');
-				letter.textContent = upper ? char.toUpperCase() : char;
-				Object.assign(letter.style, {
-					position: 'absolute',
-					left: `${r.left - box.left}px`,
-					top: `${r.top - box.top}px`,
-					height: `${r.height}px`,
-					lineHeight: `${r.height}px`,
-					whiteSpace: 'pre',
-					fontFamily: cs.fontFamily,
-					fontSize: cs.fontSize,
-					fontWeight: cs.fontWeight,
-					fontStyle: cs.fontStyle,
-					fontVariationSettings: cs.fontVariationSettings,
-					fontFeatureSettings: cs.fontFeatureSettings,
-					color: cs.color,
-					opacity: String(opacity)
-				});
-				layer.append(letter);
-				letters.push(letter);
-			}
-		}
-		head.after(layer);
-		return { layer, letters };
-	};
-
-	const cascade = (letters: HTMLElement[], keyframes: Keyframe[], duration: number, easing: string) => {
-		const step = Math.min(STEP_MS, STAGGER_MAX_MS / Math.max(letters.length, 1));
-		return Promise.all(
-			letters.map(
-				(l, i) => l.animate(keyframes, { duration, delay: i * step, easing, fill: 'both' }).finished
-			)
-		);
-	};
-
-	let busy = false;
-
-	const setSwapped = async (html: HTMLElement, on: boolean) => {
-		if (busy || html.classList.contains('is-aside-swapped') === on) return;
-		const head = document.querySelector<HTMLElement>('.Aside .head');
-		const animate =
-			!!head && matchMedia(PC_QUERY).matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-		if (!animate) {
-			html.classList.toggle('is-aside-swapped', on);
-			html.classList.toggle('is-aside-text', on);
-			return;
-		}
-		busy = true;
-		// Going back: the text fades out first, then the title block changes.
-		if (!on) {
-			html.classList.remove('is-aside-text');
-			await new Promise((r) => setTimeout(r, TEXT_OUT_MS));
-		}
-		head.style.transition = 'none';
-		// The moved title block is hidden on PC: scrolling in only drops the
-		// centered title out, scrolling back only brings it in.
-		if (on) {
-			const out = overlayOf(head);
-			head.style.visibility = 'hidden';
-			await cascade(
-				out.letters,
-				[{ transform: 'none', opacity: 1 }, { transform: `translateY(${DROP})`, opacity: 0 }],
-				OUT_MS,
-				'linear'
-			);
-			out.layer.remove();
-		}
-		html.classList.toggle('is-aside-swapped', on);
-		// Going in: the text fades in (its CSS delay).
-		if (on) html.classList.add('is-aside-text');
-		if (!on) {
-			head.style.visibility = 'hidden';
-			const inn = overlayOf(head);
-			await cascade(
-				inn.letters,
-				[{ transform: `translateY(-${DROP})`, opacity: 0 }, { transform: 'none', opacity: 1 }],
-				IN_MS,
-				'linear'
-			);
-			inn.layer.remove();
-		}
-		head.style.visibility = '';
-		requestAnimationFrame(() => (head.style.transition = ''));
-		busy = false;
-		// The scroll may have crossed back while this played.
-		setSwapped(html, window.scrollY > SWAP_AFTER);
-	};
 
 	$effect(() => {
 		if (!work.lead && !work.body) return;
 		const html = document.documentElement;
-		const update = () => setSwapped(html, window.scrollY > SWAP_AFTER);
+		const update = () => {
+			const on = window.scrollY > SWAP_AFTER;
+			html.classList.toggle('is-aside-swapped', on);
+			html.classList.toggle('is-aside-text', on);
+		};
 		update();
 		window.addEventListener('scroll', update, { passive: true });
 		return () => {
 			window.removeEventListener('scroll', update);
 			html.classList.remove('is-aside-swapped', 'is-aside-text');
-			// Leaving mid-cascade: drop the copies, show the real heading.
-			document.querySelectorAll('.aside-letters').forEach((c) => c.remove());
-			document.querySelector<HTMLElement>('.Aside .head')?.style.removeProperty('visibility');
-			busy = false;
 		};
 	});
 
@@ -438,8 +292,7 @@
 		}
 
 		/* The text lives in the left panel, shown once the page scrolls
-		   (html.is-aside-text, set above) under the moved title block. It
-		   leaves quickly and arrives late, after the block's letters. */
+		   (html.is-aside-text, set above) in place of the title block. */
 		.text {
 			position: fixed;
 			top: 0;
@@ -451,23 +304,11 @@
 			/* Not a scroll container: the wheel over the panel scrolls the
 			   page, like anywhere else. */
 			overflow: clip;
-			opacity: 0;
 			visibility: hidden;
-			transform: translateY(10px);
-			transition:
-				opacity 0.4s var(--ease-out),
-				transform 0.4s var(--ease-out),
-				visibility 0s linear 0.4s;
 		}
 
 		:global(html.is-aside-text) .text {
-			opacity: 1;
 			visibility: visible;
-			transform: none;
-			transition:
-				opacity 0.9s var(--ease-out) 0.8s,
-				transform 1.1s var(--ease-out) 0.8s,
-				visibility 0s;
 		}
 
 		.lead:lang(en),
