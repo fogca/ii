@@ -19,7 +19,7 @@
 
 /* ---------------------------------------------------------------------
    Font faces
-   Humorist (II's Latin face until Gigi Sans, now its fallback; renamed from Ango, here 2026-11-28, and from
+   Humorist (II's Latin face until GODET Sans, now its fallback; renamed from Ango, here 2026-11-28, and from
    Elio before that, 2026-10-03: files were Elio-VF##.woff2 up to VF21 and
    Ango-VF##.woff2 up to VF55 — the notes below keep the numbers) ships 175 characters as of VF31 (2026-10-28):
    A–Z, a–z, 0–9, accents, ¥ (VF17), – (VF19) and, new in VF27, 24
@@ -36,8 +36,9 @@
    2026-11-04) was taken back out the same week — Humorist leads again.
    Bump ?v= here AND in app.html's preload when a font file changes.
    --------------------------------------------------------------------- */
-/* Gigi Sans (VF26, wght 100–900, 400 = Regular): II's Latin face since
-   2026-11-29. VF26 (11-30) carries the latest redraws (mostly Black) and
+/* GODET Sans (VF26, wght 100–900, 400 = Regular): II's Latin face since
+   2026-11-29, renamed from Gigi Sans on 2026-11-30 (files were
+   GigiSans-VF##.woff2 up to VF26). VF26 (11-30) carries the latest redraws (mostly Black) and
    draws Black's quotes and comma taller. VF24 (11-30) evens out the Black lowercase fit and reworks
    the ligatures (gy ry dropped, TTF added, every join flush). VF22 (11-30) spaces each weight its own way (Regular about
    -.015em tighter than VF21, Black -.03em, Thin +.01em) and adds tabular
@@ -48,8 +49,8 @@
    ship falls back per glyph to Humorist, which the Type page also sets as
    its specimen. */
 @font-face {
-	font-family: 'Gigi Sans';
-	src: url('/fonts/GigiSans-VF26.woff2?v=26') format('woff2-variations');
+	font-family: 'GODET Sans';
+	src: url('/fonts/GodetSans-VF26.woff2?v=26') format('woff2-variations');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
@@ -86,8 +87,8 @@
 	--color-accent: #43439d; /* About page background (PC) */
 
 	/* Type stacks */
-	--font-en: 'Gigi Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Helvetica Neue', Arial, sans-serif;
-	--font-ja: 'Gigi Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Ishii Gothic M', TazuganeGothicStdN-Book,
+	--font-en: 'GODET Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Helvetica Neue', Arial, sans-serif;
+	--font-ja: 'GODET Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Ishii Gothic M', TazuganeGothicStdN-Book,
 		'TazuganeGothicStdN-Book', 'Tazugane Gothic StdN', 'Tazugane Gothic', 'Hiragino Sans',
 		'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 
@@ -285,7 +286,7 @@ h6 {
    --------------------------------------------------------------------- */
 
 /* Uppercase display text — eyebrows, section heads.
-   2% tracking (Gigi Sans VF17 carries its own) + uppercase. */
+   2% tracking (GODET Sans carries its own) + uppercase. */
 .t-eyebrow,
 .t-subtitle {
 	text-transform: uppercase;
