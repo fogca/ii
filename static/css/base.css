@@ -56,7 +56,7 @@
    its specimen. */
 @font-face {
 	font-family: 'GODET Sans';
-	src: url('/fonts/GodetSans-VF31.woff2?v=31') format('woff2-variations');
+	src: url('/fonts/GodetSans-VF31.woff2?v=31b') format('woff2-variations');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
