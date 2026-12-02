@@ -631,7 +631,10 @@
 	}
 
 	.manifesto .big {
-		font-size: 7.4vw;
+		/* Maxica's own Regular (450), not the site's 400. */
+		font-family: 'Maxica', var(--font-en);
+		font-variation-settings: 'wght' 450;
+		font-size: 8.2vw;
 		line-height: 1.12;
 		letter-spacing: -0.015em;
 	}
@@ -795,7 +798,7 @@
 		}
 
 		.manifesto .big {
-			font-size: 4.6vw;
+			font-size: 5.2vw;
 		}
 
 		.manifesto .small {

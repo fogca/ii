@@ -73,6 +73,17 @@
 	font-display: swap;
 }
 
+/* Maxica (VF40, 2026-12-02, wght 50–950, Regular = 450): the top page's large
+   statement (.manifesto .big). The Maxica-VF19 file in static/fonts is the
+   older cut and is not loaded. */
+@font-face {
+	font-family: 'Maxica';
+	src: url('/fonts/Maxica-VF40.woff2?v=40') format('woff2-variations');
+	font-weight: 50 950;
+	font-style: normal;
+	font-display: swap;
+}
+
 @font-face {
 	font-family: 'Humorist';
 	src: url('/fonts/Humorist-VF55.woff2?v=55') format('woff2-variations');
