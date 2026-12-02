@@ -283,10 +283,8 @@
 	</section>
 {/if}
 
-<section class="statement" aria-label="Introduction">
-	<p class="x-en reveal" lang="en" use:reveal>{INTRO.body?.en}</p>
-	<p class="x-ja reveal" lang="ja" use:reveal>{INTRO.body?.ja}</p>
-</section>
+<!-- Room under the logotype; the statement itself is the manifesto below. -->
+<section class="statement" aria-hidden="true"></section>
 
 <section class="works" aria-labelledby="home-works">
 	<div class="head">
@@ -310,6 +308,13 @@
 			</li>
 		{/each}
 	</ul>
+</section>
+
+<!-- The statement, set large, English then Japanese (both shown, whatever
+     the display language). -->
+<section class="manifesto" aria-label="Introduction">
+	<p class="big reveal" lang="en" use:reveal>{INTRO.body?.en}</p>
+	<p class="small reveal" lang="ja" use:reveal>{INTRO.body?.ja}</p>
 </section>
 
 <section class="services" aria-labelledby="home-services">
@@ -504,17 +509,6 @@
 		padding: 28px var(--gutter) 24px;
 	}
 
-	.statement p {
-		max-width: 1100px;
-		font-size: 14.5px;
-		line-height: 1.6;
-		letter-spacing: 0;
-	}
-
-	.statement p:lang(ja) {
-		line-height: 1.8;
-	}
-
 	/* Section heads: the name at the left, a link onward at the right. */
 	.head {
 		display: flex;
@@ -629,6 +623,24 @@
 		color: inherit;
 		font-size: 9px;
 		line-height: 12px;
+	}
+
+	/* The statement, large (About's Introduction copy). */
+	.manifesto {
+		padding: 0 var(--gutter) 160px;
+	}
+
+	.manifesto .big {
+		font-size: 7.4vw;
+		line-height: 1.12;
+		letter-spacing: -0.015em;
+	}
+
+	.manifesto .small {
+		max-width: var(--measure);
+		margin-top: 48px;
+		font-size: 13.5px;
+		line-height: 1.8;
 	}
 
 	.services {
@@ -778,14 +790,18 @@
 			padding-block: 32px;
 		}
 
-		.statement p {
-			font-size: 28px;
-			line-height: 1.4;
+		.manifesto {
+			padding-bottom: 240px;
 		}
 
-		.statement p:lang(ja) {
-			font-size: 24px;
-			line-height: 1.7;
+		.manifesto .big {
+			font-size: 4.6vw;
+		}
+
+		.manifesto .small {
+			max-width: 720px;
+			margin-top: 80px;
+			font-size: 18px;
 		}
 
 		.works .head {
