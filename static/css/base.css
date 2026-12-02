@@ -21,7 +21,8 @@
    Font faces
    Humorist (II's Latin face until GODET Sans, now its fallback; renamed from Ango, here 2026-11-28, and from
    Elio before that, 2026-10-03: files were Elio-VF##.woff2 up to VF21 and
-   Ango-VF##.woff2 up to VF55 — the notes below keep the numbers) ships 175 characters as of VF31 (2026-10-28):
+   Ango-VF##.woff2 up to VF55 — the notes below keep the numbers; VF57 (2026-12-02) brings the
+   symbols and punctuation under one set of rules and adds @ £ to every weight) ships 175 characters as of VF31 (2026-10-28):
    A–Z, a–z, 0–9, accents, ¥ (VF17), – (VF19) and, new in VF27, 24
    punctuation/symbols (! " # & * + / ; < = > ? [ \ ] _ | © « ® ° » ’ “ ” ™).
    VF21 widened every advance by 5 units (≈ letter-spacing: 0.005em baked
@@ -86,7 +87,7 @@
 
 @font-face {
 	font-family: 'Humorist';
-	src: url('/fonts/Humorist-VF55.woff2?v=55') format('woff2-variations');
+	src: url('/fonts/Humorist-VF57.woff2?v=57') format('woff2-variations');
 	font-weight: 50 950;
 	font-style: normal;
 	font-display: swap;
