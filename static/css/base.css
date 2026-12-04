@@ -39,9 +39,10 @@
    2026-11-04) was taken back out the same week — Humorist leads again.
    Bump ?v= here AND in app.html's preload when a font file changes.
    --------------------------------------------------------------------- */
-/* GODET Sans (VF43, wght 100–900, 400 = Regular): II's Latin face since
+/* GODET Sans (VF44, wght 100–900, 400 = Regular): II's Latin face since
    2026-11-29, renamed from Gigi Sans on 2026-11-30 (files were
-   GigiSans-VF##.woff2 up to VF26). VF43 (12-01) applies one set of rules across the face
+   GigiSans-VF##.woff2 up to VF26). VF44 (12-02) redraws % and ‰ (rings cut from o, slash 50-54°).
+   VF43 (12-01) applies one set of rules across the face
    (stems, cut angles, overshoots, vertical lines, diagonal angles; Black's X rebuilt).
    VF35 (12-01) opens Black's M by 10 either side.
    VF34 (12-01) mends % and ‰ (heavier rings, Black's a little
@@ -69,8 +70,8 @@
    its specimen. */
 @font-face {
 	font-family: 'GODET Sans';
-	src: url('/fonts/GodetSans-VF43.woff2?v=43') format('woff2-variations'),
-		url('/fonts/GodetSans-VF43.ttf?v=43') format('truetype-variations');
+	src: url('/fonts/GodetSans-VF44.woff2?v=44') format('woff2-variations'),
+		url('/fonts/GodetSans-VF44.ttf?v=44') format('truetype-variations');
 	font-weight: 100 900;
 	font-style: normal;
 	font-display: swap;
