@@ -1,8 +1,9 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import Opening from '$lib/components/Opening.svelte';
 	import TopReel from '$lib/components/TopReel.svelte';
 	import Media from '$lib/components/Media.svelte';
-	import GreetingMark from '$lib/components/GreetingMark.svelte';
+	import Wordmark from '$lib/components/Wordmark.svelte';
 	import StillSlider from '$lib/components/StillSlider.svelte';
 	import StrategyMotion from '$lib/components/StrategyMotion.svelte';
 	import { reveal } from '$lib/actions/reveal';
@@ -13,8 +14,8 @@
 
 	let { data } = $props();
 
-	// Top, from the top down: the greeting, typed in the middle of the
-	// screen, risen at "Hello :)" to the header's place to be the logotype ·
+	// Top, from the top down: the Studio Paradise wordmark, faded in in the
+	// middle of the screen, risen to the header's place to be the logotype ·
 	// the statement right under it ·
 	// nine works as a grid from half the screen down (SP squares; PC each at
 	// its own ratio) · the services · the process (the footer then invites
@@ -24,12 +25,25 @@
 	const [INTRO, SERVICES] = ABOUT;
 	const PARALLAX = 0.1; // the film travels ±10% of its height against the page
 
-	// The greeting, in the logo's type: "ii! Hello :)", then the "ii"
-	// spelt out (GreetingMark).
-	const GREETING = 'isobe institute';
-	// As "Hello :)" has been typed (not the whole line), the first screen
-	// eases up to half a screen, bringing the film's top half into view.
+	// The wordmark fades in at the middle of the screen; once it is in
+	// (greeted), the first screen eases up to half a screen.
+	const BRAND = 'Studio Paradise';
+	const FADE_DELAY_MS = 300;
+	const FADE_MS = 1200; // = .hero-mark's opacity transition below
+	let shown = $state(false);
 	let greeted = $state(false);
+
+	onMount(() => {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			shown = greeted = true;
+			return;
+		}
+		const timers = [
+			setTimeout(() => (shown = true), FADE_DELAY_MS),
+			setTimeout(() => (greeted = true), FADE_DELAY_MS + FADE_MS)
+		];
+		return () => timers.forEach((t) => clearTimeout(t));
+	});
 	let film = $state<HTMLElement>();
 
 	// PC, once greeted: between the top and the film's top the page moves
@@ -137,23 +151,16 @@
 		};
 	});
 
-	// The greeting is the logotype. It types at the middle of the screen with
-	// nothing else showing; as "Hello :)" is typed it rises to where the
-	// header's mark sits and the page comes up under it, the typing going on
-	// up there. There is no header at first; on the first scroll the greeting
-	// is edited down to "ii" and shrinks in place, and the header's own mark
-	// takes over. Past the middle of the page only the dots stay.
+	// The wordmark is the logotype. It fades in at the middle of the screen
+	// with nothing else showing, then rises to where the header's wordmark
+	// sits and the page comes up under it. There is no header at first; on
+	// the first scroll it shrinks in place onto the header's wordmark (SP:
+	// centered; PC: at the left), which then takes over.
 	const SHORTEN_AT = 8; // px of scroll
 	const SETTLE_MS = 420; // the shortening and shrinking, seen through before the swap
-	// "Hello :)" is held a moment before it rises (GreetingMark's PAUSE
-	// covers this and the rise, so the editing starts once it has landed).
+	// The wordmark is held a moment before it rises.
 	const HELLO_BEAT_MS = 700;
-	// The header mark's width and top (Header --mark-w, --mark-y).
-	const MARK_SP = { w: 28, y: 18.22 };
-	const MARK_PC = { w: 31.76, y: 21.22 };
 	let hero = $state<HTMLElement>();
-	/** The "ii" in the greeting, as shares of its width (GreetingMark). */
-	let markBox = $state<{ top: number; width: number; height: number }>();
 	let isShort = $state(false);
 	let settled = $state(false);
 	let lifted = $state(false); // risen from the middle
@@ -179,22 +186,25 @@
 	});
 
 	$effect(() => {
-		if (!hero || !markBox) return;
+		if (!hero) return;
 		const el = hero;
-		const box = markBox;
 		const done = settled;
-		const mq = matchMedia(PC);
 		let raf = 0;
+		// The header's wordmark shown at this width (SP: the centered mark;
+		// PC: the one at the left) — laid out even while hidden.
+		const target = () =>
+			[...document.querySelectorAll<HTMLElement>('[data-wordmark-target]')].find(
+				(t) => t.getBoundingClientRect().width > 0
+			);
 		const update = () => {
 			raf = 0;
-			const mark = mq.matches ? MARK_PC : MARK_SP;
+			const t = target();
+			if (!t) return;
+			const r = t.getBoundingClientRect();
 			const style = getComputedStyle(el);
 			const width = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-			const safeTop = parseFloat(style.getPropertyValue('--safe-top')) || 0;
-			const markTop = box.top * width;
-			el.style.setProperty('--stick', `${mark.y + safeTop - markTop}px`);
-			el.style.setProperty('--mark-top', `${markTop}px`);
-			el.style.setProperty('--mark-scale', `${mark.w / (box.width * width)}`);
+			el.style.setProperty('--stick', `${r.top}px`);
+			el.style.setProperty('--mark-scale', `${r.width / width}`);
 			const y = scrollY;
 			const middle = (document.documentElement.scrollHeight - innerHeight) / 2;
 			isShort = y > SHORTEN_AT;
@@ -267,14 +277,10 @@
 	class:is-lifted={lifted}
 	class:is-short={isShort}
 	class:is-handed={ui.homeMark !== 'hidden'}
-	aria-label={GREETING}
+	aria-label={BRAND}
 	bind:this={hero}
 >
-	<GreetingMark
-		short={isShort}
-		onHello={() => (greeted = true)}
-		onMarkBox={(box) => (markBox = box)}
-	/>
+	<div class="hero-mark" class:is-shown={shown}><Wordmark /></div>
 </h1>
 
 {#if FILM_ON}
@@ -420,12 +426,12 @@
 
 	/* The first screen: the logotype (gutter to gutter), the statement right
 	   under it, and the first work from half the screen down. The logotype
-	   sits and sticks where the header's mark does, shrinking to its size in
-	   place: --stick, measured, puts the greeting's "ii" on the mark (its
-	   top is 0.0121 of the width below the svg's; the fallback says so). */
+	   sits and sticks where the header's wordmark does, shrinking to its
+	   size in place: --stick is that wordmark's top, measured (the
+	   fallback is about it). */
 	.hero {
 		--safe-top: env(safe-area-inset-top, 0px);
-		--intro-top: var(--stick, calc(18px + var(--safe-top) - (100vw - 2 * var(--gutter)) * 0.0121));
+		--intro-top: var(--stick, calc(21.5px + var(--safe-top)));
 		position: sticky;
 		top: var(--intro-top);
 		z-index: 2;
@@ -434,14 +440,27 @@
 		pointer-events: none;
 	}
 
-	.hero :global(.GreetingMark) {
-		width: 100%;
-		transform-origin: 50% var(--mark-top, 0px);
-		transition: transform 0.4s var(--ease-out);
+	/* Shrinks about its top centre (SP: onto the centered mark) or top left
+	   (PC: onto the wordmark at the left of the links). */
+	.hero-mark {
+		transform-origin: 50% 0;
+		transition:
+			opacity 1.2s var(--ease-out),
+			transform 0.4s var(--ease-out);
 	}
 
-	.hero.is-short :global(.GreetingMark) {
+	:global(html.js) .hero-mark:not(.is-shown) {
+		opacity: 0;
+	}
+
+	.hero.is-short .hero-mark {
 		transform: scale(var(--mark-scale, 1));
+	}
+
+	@media (min-width: 1024px) {
+		.hero-mark {
+			transform-origin: 0 0;
+		}
 	}
 
 	/* The header's mark is showing in its place. */
@@ -449,7 +468,7 @@
 		visibility: hidden;
 	}
 
-	/* Up to "Hello :)" it sits in the middle of the screen, alone; then it
+	/* Until it has faded in it sits in the middle of the screen, alone; then it
 	   rises, and everything else comes up a little as it appears. */
 	:global(html.js) .hero:not(.is-lifted) {
 		transform: translateY(calc(50vh - var(--intro-top) - 50%));
@@ -501,11 +520,10 @@
 	}
 
 	/* Fills what is left of the first half. Above it: --intro-top and the
-	   logotype (9.15 / 73.66 = 0.1242 of its width), together the mark's
-	   top plus 0.1242 - 0.0121 = 0.1121 of the width. */
+	   logotype (733 / 6679 = 0.1097 of its width). */
 	.statement {
-		min-height: calc(50vh - 18px - (100vw - 2 * var(--gutter)) * 0.1121);
-		min-height: calc(50svh - 18px - (100vw - 2 * var(--gutter)) * 0.1121);
+		min-height: calc(50vh - 21.5px - (100vw - 2 * var(--gutter)) * 0.1097);
+		min-height: calc(50svh - 21.5px - (100vw - 2 * var(--gutter)) * 0.1097);
 		padding: 28px var(--gutter) 24px;
 	}
 
@@ -788,8 +806,8 @@
 		}
 
 		.statement {
-			min-height: calc(50vh - 21px - (100vw - 2 * var(--gutter)) * 0.1121);
-			min-height: calc(50svh - 21px - (100vw - 2 * var(--gutter)) * 0.1121);
+			min-height: calc(50vh - 21px - (100vw - 2 * var(--gutter)) * 0.1097);
+			min-height: calc(50svh - 21px - (100vw - 2 * var(--gutter)) * 0.1097);
 			padding-block: 32px;
 		}
 

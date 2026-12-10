@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { onMount, untrack } from 'svelte';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import Logo from './Logo.svelte';
+	import Wordmark from './Wordmark.svelte';
 	import { ui } from '$lib/state/ui.svelte';
 	import { NAV_LINKS } from '$lib/js/site';
 
@@ -22,10 +22,9 @@
 	let hidden = $state(false);
 	let atTop = $state(true);
 
-	// Top page: the greeting is the logo at first (see the top page), so
-	// the header follows ui.homeMark instead of the scroll position.
+	// Top page: the large wordmark is the logo at first (see the top page),
+	// so the header shows only once it has shrunk into the header's place.
 	const isHome = $derived(page.url.pathname === '/');
-	const dotsOnly = $derived(isHome ? ui.homeMark === 'dots' : !atTop);
 
 	onMount(() => {
 		let lastY = window.scrollY;
@@ -47,30 +46,6 @@
 		onScroll();
 		window.addEventListener('scroll', onScroll, { passive: true });
 		return () => window.removeEventListener('scroll', onScroll);
-	});
-
-	// PC: ii-ii.co, set in the site's face (GODET Sans), types itself out at the
-	// left once the page has entered (after the opening on the top page).
-	const DOMAIN = 'ii-ii.co';
-	const DOMAIN_KEY_MS = 55;
-	const DOMAIN_DELAY_MS = 150;
-	let domainTyped = $state('');
-
-	$effect(() => {
-		const on = ui.entered;
-		const timers: number[] = [];
-		if (on) {
-			if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-				domainTyped = DOMAIN;
-			} else {
-				for (let k = untrack(() => domainTyped.length) + 1; k <= DOMAIN.length; k++) {
-					timers.push(window.setTimeout(() => (domainTyped = DOMAIN.slice(0, k)), DOMAIN_DELAY_MS + k * DOMAIN_KEY_MS));
-				}
-			}
-		} else {
-			domainTyped = '';
-		}
-		return () => timers.forEach((t) => clearTimeout(t));
 	});
 
 	const toggleMenu = () => {
@@ -100,17 +75,13 @@
 		</span>
 	</button>
 
-	<!-- PC: the links themselves, no menu button, always shown — ii-ii.co
-	     (typed) and Works at the left, the rest at the right; no ii mark. -->
+	<!-- PC: the links themselves, no menu button, always shown — the wordmark
+	     and Works at the left, the rest at the right. -->
 	{#each [{ side: 'left', links: LEFT_LINKS }, { side: 'right', links: RIGHT_LINKS }] as group (group.side)}
 		<nav class="links links--{group.side}" aria-label={group.side === 'left' ? 'Works' : 'Site'}>
 			{#if group.side === 'left'}
-				<!-- The full name reserves its width, so Works never shifts as it types. -->
-				<a class="domain" href="/" aria-label="II — Design Creation"
-					><span class="domain-ghost" aria-hidden="true">{DOMAIN}</span><span class="domain-typed" aria-hidden="true"
-						>{domainTyped}</span
-					></a
-				>
+				<!-- data-wordmark-target: the top page shrinks its large wordmark onto it. -->
+				<a class="wordmark" href="/" aria-label="Studio Paradise" data-wordmark-target><Wordmark /></a>
 			{/if}
 			{#each group.links as link (link.label)}
 				{#if link.external}
@@ -122,22 +93,29 @@
 		</nav>
 	{/each}
 
-	<a class="mark" href="/" aria-label="II — Design Creation" aria-current={page.url.pathname === '/' ? 'page' : undefined}>
-		<Logo {dotsOnly} />
+	<a
+		class="mark"
+		href="/"
+		aria-label="Studio Paradise"
+		aria-current={page.url.pathname === '/' ? 'page' : undefined}
+		data-wordmark-target
+	>
+		<Wordmark />
 	</a>
 </header>
 
 <style>
 	/* SP geometry (Figma 113:516): lines 40 × 1.5px, 8px apart, the top
 	   stroke's ink at y=23.5 (Figma's group box y=25 is the stroke's lower
-	   edge); mark 39.76px wide at top 18.22, centered. */
+	   edge). The mark is the Studio Paradise wordmark, centered, its ink
+	   box level with the menu lines' middle. */
 	.Header {
 		--btn-w: 40px;
 		--btn-gap: 8px; /* distance between the two line centers */
 		--btn-x: 20px;
 		--btn-y: 23.5px;
-		--mark-w: 28px;
-		--mark-y: 18.22px;
+		--mark-w: 110px;
+		--mark-y: 21.5px;
 		--angle: 15deg; /* Figma II_Menu close icon: 57.96 × 15.53 from a 60px line */
 		/* Where the X crosses, as an offset of the top line (SP: midway —
 		   no SP menu frame exists; PC: Figma 109:406 crosses at y≈20.25). */
@@ -178,9 +156,10 @@
 		transform: translateY(calc(-100% - var(--btn-y)));
 	}
 
-	/* Top page: nothing until the greeting has become the mark, which then
-	   stays (it does not tuck away) and swaps in without a fade. */
-	.is-home .mark {
+	/* Top page: nothing until the large wordmark has shrunk into the
+	   header's, which then stays (it does not tuck away) and swaps in
+	   without a fade (PC: with the links beside it). */
+	.is-home :is(.mark, .links) {
 		transition:
 			opacity 0.15s linear,
 			transform 0.6s var(--ease-out);
@@ -237,7 +216,7 @@
 		transform: translateY(calc(var(--x-shift) - var(--btn-gap))) rotate(var(--angle));
 	}
 
-	/* SP: the menu button instead (and the ii mark only). */
+	/* SP: the menu button instead (and the wordmark only). */
 	.links {
 		display: none;
 	}
@@ -262,16 +241,13 @@
 	}
 
 	/* PC geometry (Figma 79:154): lines 60 × 1.5px, 11px apart, top stroke's
-	   ink at y=18.5; mark 31.76px wide at top 21.22. On PC the menu sheet
-	   covers the small mark (its own large mark takes over) — only the
-	   button stays on top. */
+	   ink at y=18.5. The wordmark leads the links at the left. */
 	@media (min-width: 1024px) {
 		.Header {
 			--btn-w: 60px;
 			--btn-gap: 11px;
 			--btn-y: 18.5px;
-			--mark-w: 31.76px;
-			--mark-y: 21.22px;
+			--wordmark-w: 120px;
 			--links-y: 18px;
 			--links-gap: 40px;
 			--x-shift: 1px;
@@ -284,17 +260,12 @@
 			transition: visibility 0s linear 0.5s;
 		}
 
-		/* PC: no ii mark — ii-ii.co at the left names the site — except on
-		   the top page, where the greeting shortens into it. */
+		/* PC: no centered mark — the wordmark at the left names the site. */
 		.mark {
 			display: none;
 		}
 
-		.is-home .mark {
-			display: block;
-		}
-
-		/* PC: the links straight in the header (ii-ii.co and Works left;
+		/* PC: the links straight in the header (the wordmark and Works left;
 		   Type · Institute · Contact right), staying put as the page scrolls;
 		   the button and its sheet are SP only. */
 		.menu-btn {
@@ -312,24 +283,14 @@
 			color: var(--color-text);
 		}
 
+		/* The wordmark's foot sits on the links' baseline. */
 		.links--left {
 			left: var(--gutter);
+			align-items: baseline;
 		}
 
-		/* ii-ii.co: the typed letters over the full name, which (unseen) keeps
-		   the width. */
-		.domain {
-			position: relative;
-		}
-
-		.domain-ghost {
-			visibility: hidden;
-		}
-
-		.domain-typed {
-			position: absolute;
-			inset: 0 auto auto 0;
-			white-space: nowrap;
+		.wordmark {
+			width: var(--wordmark-w);
 		}
 
 		.links--right {
