@@ -221,7 +221,7 @@
 <section class="services" aria-labelledby="home-services">
 	<div class="head">
 		<h2 id="home-services">Services</h2>
-		<a href="/about">Institute</a>
+		<a href="/about">Studio</a>
 	</div>
 	{#if SERVICES.heading}
 		<p class="services-heading reveal" use:reveal>

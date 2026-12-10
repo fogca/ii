@@ -27,7 +27,7 @@ export const TYPE_URL = 'https://timetokyo.pages.dev';
 /** Site navigation: PC header links and the menu sheet. */
 export const NAV_LINKS: { label: string; href: string; external: boolean }[] = [
 	{ label: 'Works', href: '/works', external: false },
-	{ label: 'Institute', href: '/about', external: false },
+	{ label: 'Studio', href: '/about', external: false },
 	{ label: 'Type', href: '/type', external: false },
 	{ label: 'Contact', href: CONTACT_URL, external: false }
 ];

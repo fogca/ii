@@ -7,10 +7,10 @@
 
 	const isCurrent = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
 
-	// PC: the wordmark alone on the left; Works, Type, Institute, Contact on the right.
+	// PC: the wordmark alone on the left; Works, Type, Studio, Contact on the right.
 	const byLabel = (label: string) => NAV_LINKS.find((l) => l.label === label)!;
 	const LEFT_LINKS: typeof NAV_LINKS = [];
-	const RIGHT_LINKS = [byLabel('Works'), byLabel('Type'), byLabel('Institute'), byLabel('Contact')];
+	const RIGHT_LINKS = [byLabel('Works'), byLabel('Type'), byLabel('Studio'), byLabel('Contact')];
 
 	// Tucks away while scrolling down, returns on the first scroll up — so
 	// the fixed mark never sits on top of text scrolling beneath it. SP: the
@@ -204,6 +204,7 @@
 		left: 50%;
 		z-index: calc(var(--z-menu) + 2);
 		font-size: var(--mark-fs);
+		line-height: 1;
 		transform: translateX(-50%);
 		/* Black over photographs too, as drawn in Figma (a difference blend
 		   was tried — it keeps the mark visible on dark images but tints it
@@ -243,7 +244,7 @@
 		}
 
 		/* PC: the links straight in the header (the wordmark left;
-		   Works · Type · Institute · Contact right), staying put as the page scrolls;
+		   Works · Type · Studio · Contact right), staying put as the page scrolls;
 		   the button and its sheet are SP only. */
 		.menu-btn {
 			display: none;
