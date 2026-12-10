@@ -7,10 +7,10 @@
 
 	const isCurrent = (href: string) => page.url.pathname === href || page.url.pathname.startsWith(`${href}/`);
 
-	// PC: Works sits by the mark on the left; Type, Institute, Contact on the right.
+	// PC: the wordmark alone on the left; Works, Type, Institute, Contact on the right.
 	const byLabel = (label: string) => NAV_LINKS.find((l) => l.label === label)!;
-	const LEFT_LINKS = [byLabel('Works')];
-	const RIGHT_LINKS = [byLabel('Type'), byLabel('Institute'), byLabel('Contact')];
+	const LEFT_LINKS: typeof NAV_LINKS = [];
+	const RIGHT_LINKS = [byLabel('Works'), byLabel('Type'), byLabel('Institute'), byLabel('Contact')];
 
 	// Tucks away while scrolling down, returns on the first scroll up — so
 	// the fixed mark never sits on top of text scrolling beneath it. SP: the
@@ -76,7 +76,7 @@
 	</button>
 
 	<!-- PC: the links themselves, no menu button, always shown — the wordmark
-	     and Works at the left, the rest at the right. -->
+	     alone at the left, Works and the rest at the right. -->
 	{#each [{ side: 'left', links: LEFT_LINKS }, { side: 'right', links: RIGHT_LINKS }] as group (group.side)}
 		<nav class="links links--{group.side}" aria-label={group.side === 'left' ? 'Works' : 'Site'}>
 			{#if group.side === 'left'}
@@ -265,8 +265,8 @@
 			display: none;
 		}
 
-		/* PC: the links straight in the header (the wordmark and Works left;
-		   Type · Institute · Contact right), staying put as the page scrolls;
+		/* PC: the links straight in the header (the wordmark left;
+		   Works · Type · Institute · Contact right), staying put as the page scrolls;
 		   the button and its sheet are SP only. */
 		.menu-btn {
 			display: none;
@@ -285,7 +285,7 @@
 
 		/* The wordmark's foot sits on the links' baseline. */
 		.links--left {
-			left: var(--gutter);
+			left: 20px;
 			align-items: baseline;
 		}
 

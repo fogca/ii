@@ -78,12 +78,12 @@
 	font-display: swap;
 }
 
-/* Maxica (VF40, 2026-12-02, wght 50–950, Regular = 450): the top page's large
-   statement (.manifesto .big). The Maxica-VF19 file in static/fonts is the
-   older cut and is not loaded. */
+/* Maxica = TF Maxa (VF49, wght 50–950, Regular = 450): II's Latin face
+   since 2026-12-11 (first in --font-en / --font-ja). The older Maxica
+   files in static/fonts are not loaded. */
 @font-face {
 	font-family: 'Maxica';
-	src: url('/fonts/Maxica-VF40.woff2?v=40') format('woff2-variations');
+	src: url('/fonts/Maxica-VF49.woff2?v=49') format('woff2-variations');
 	font-weight: 50 950;
 	font-style: normal;
 	font-display: swap;
@@ -120,8 +120,8 @@
 	--color-accent: #43439d; /* About page background (PC) */
 
 	/* Type stacks */
-	--font-en: 'GODET Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Helvetica Neue', Arial, sans-serif;
-	--font-ja: 'GODET Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Ishii Gothic M', TazuganeGothicStdN-Book,
+	--font-en: 'Maxica', 'GODET Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Helvetica Neue', Arial, sans-serif;
+	--font-ja: 'Maxica', 'GODET Sans', 'Humorist', 'Norma by AUGUST.tf VF09', 'Ishii Gothic M', TazuganeGothicStdN-Book,
 		'TazuganeGothicStdN-Book', 'Tazugane Gothic StdN', 'Tazugane Gothic', 'Hiragino Sans',
 		'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
 
@@ -185,7 +185,7 @@
 		--fs-colophon-value: 16px;
 		--fs-about: 20px; /* About statement */
 
-		--gutter: 40px;
+		--gutter: 20px;
 
 		--lh-body: 1.4;
 		--lh-colophon: 36px;
