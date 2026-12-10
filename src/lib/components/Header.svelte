@@ -50,8 +50,11 @@
 	};
 </script>
 
+<!-- lang="en": the page is Japanese, whose :lang(ja) rule (base.css) would set
+     the labels' face and 1.8 line-height. -->
 <header
 	class="Header"
+	lang="en"
 	class:is-entered={ui.entered}
 	class:is-hidden={hidden && !ui.menuOpen}
 	class:is-menu-open={ui.menuOpen}
@@ -251,7 +254,7 @@
 			gap: var(--links-gap);
 			top: calc(var(--links-y) + env(safe-area-inset-top, 0px));
 			z-index: var(--z-header);
-			font-size: 24px;
+			font-size: 18px;
 			font-weight: var(--fw-regular);
 			line-height: 1;
 			color: var(--color-text);
@@ -261,6 +264,11 @@
 		.links--left {
 			left: 20px;
 			align-items: baseline;
+		}
+
+		/* The wordmark keeps its own size (--mark-fs), larger than the links. */
+		.wordmark {
+			font-size: var(--mark-fs);
 		}
 
 
