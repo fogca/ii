@@ -1,22 +1,18 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import Opening from '$lib/components/Opening.svelte';
 	import TopReel from '$lib/components/TopReel.svelte';
 	import Media from '$lib/components/Media.svelte';
-	import Wordmark from '$lib/components/Wordmark.svelte';
 	import StillSlider from '$lib/components/StillSlider.svelte';
 	import StrategyMotion from '$lib/components/StrategyMotion.svelte';
 	import { reveal } from '$lib/actions/reveal';
 	import { ABOUT } from '$lib/content/about';
 	import { OPENING } from '$lib/js/site';
-	import { ui } from '$lib/state/ui.svelte';
 	import { PROCESS, PROCESS_HEADING, PROCESS_LEAD } from '$lib/content/process';
 
 	let { data } = $props();
 
-	// Top, from the top down: the Studio Paradise wordmark, faded in in the
-	// middle of the screen, risen to the header's place to be the logotype ·
-	// the statement right under it ·
+	// Top, from the top down: room for the header (the wordmark is the
+	// header's own) ·
 	// nine works as a grid from half the screen down (SP squares; PC each at
 	// its own ratio) · the services · the process (the footer then invites
 	// contact). The works' film (TopReel) is off for now (FILM_ON).
@@ -25,30 +21,12 @@
 	const [INTRO, SERVICES] = ABOUT;
 	const PARALLAX = 0.1; // the film travels ±10% of its height against the page
 
-	// The wordmark fades in at the middle of the screen; once it is in
-	// (greeted), the first screen eases up to half a screen.
 	const BRAND = 'Studio PARADISE';
-	const FADE_DELAY_MS = 300;
-	const FADE_MS = 1200; // = .hero-mark's opacity transition below
-	let shown = $state(false);
-	let greeted = $state(false);
-
-	onMount(() => {
-		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			shown = greeted = true;
-			return;
-		}
-		const timers = [
-			setTimeout(() => (shown = true), FADE_DELAY_MS),
-			setTimeout(() => (greeted = true), FADE_DELAY_MS + FADE_MS)
-		];
-		return () => timers.forEach((t) => clearTimeout(t));
-	});
 	let film = $state<HTMLElement>();
 
-	// PC, once greeted: between the top and the film's top the page moves
+	// PC: between the top and the film's top the page moves
 	// in one step — a scroll down there glides the film up to the top of
-	// the screen, a scroll up glides back to the greeting. Past the film's
+	// the screen, a scroll up glides back to the top. Past the film's
 	// top, the page scrolls as usual.
 	const PC = '(min-width: 1024px)';
 
@@ -65,7 +43,7 @@
 	const easeOut = (t: number) => 1 - (1 - t) ** 4; // moves at once, settles softly
 
 	$effect(() => {
-		if (!greeted || !film || !matchMedia(PC).matches) return;
+		if (!film || !matchMedia(PC).matches) return;
 		const el = film;
 		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let raf = 0;
@@ -86,7 +64,6 @@
 		const glide = (to: 'film' | 'top') => {
 			const from = scrollY;
 			// The film's top is read every frame: it may still be moving
-			// (the greeting easing to half a screen).
 			const target = () => (to === 'film' ? filmTop() : 0);
 			if (reduced) return scrollTo({ top: target(), behavior: 'instant' });
 			gliding = true;
@@ -151,79 +128,6 @@
 		};
 	});
 
-	// The wordmark is the logotype. It fades in at the middle of the screen
-	// with nothing else showing, then rises to where the header's wordmark
-	// sits and the page comes up under it. There is no header at first; on
-	// the first scroll it shrinks in place onto the header's wordmark (SP:
-	// centered; PC: at the left), which then takes over.
-	const SHORTEN_AT = 8; // px of scroll
-	const SETTLE_MS = 420; // the shortening and shrinking, seen through before the swap
-	// The wordmark is held a moment before it rises.
-	const HELLO_BEAT_MS = 700;
-	let hero = $state<HTMLElement>();
-	let isShort = $state(false);
-	let settled = $state(false);
-	let lifted = $state(false); // risen from the middle
-
-	$effect(() => {
-		if (!greeted) return;
-		// Scrolling already, or no motion: no beat.
-		if (isShort || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			lifted = true;
-			return;
-		}
-		const timer = setTimeout(() => (lifted = true), HELLO_BEAT_MS);
-		return () => clearTimeout(timer);
-	});
-
-	$effect(() => {
-		if (!isShort) {
-			settled = false;
-			return;
-		}
-		const timer = setTimeout(() => (settled = true), SETTLE_MS);
-		return () => clearTimeout(timer);
-	});
-
-	$effect(() => {
-		if (!hero) return;
-		const el = hero;
-		const done = settled;
-		let raf = 0;
-		// The header's wordmark shown at this width (SP: the centered mark;
-		// PC: the one at the left) — laid out even while hidden.
-		const target = () =>
-			[...document.querySelectorAll<HTMLElement>('[data-wordmark-target]')].find(
-				(t) => t.getBoundingClientRect().width > 0
-			);
-		const update = () => {
-			raf = 0;
-			const t = target();
-			if (!t) return;
-			const r = t.getBoundingClientRect();
-			const style = getComputedStyle(el);
-			const width = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
-			el.style.setProperty('--stick', `${r.top}px`);
-			el.style.setProperty('--mark-scale', `${r.width / width}`);
-			const y = scrollY;
-			const middle = (document.documentElement.scrollHeight - innerHeight) / 2;
-			isShort = y > SHORTEN_AT;
-			ui.homeMark = !done || !isShort ? 'hidden' : y < middle ? 'ii' : 'dots';
-		};
-		const onScroll = () => (raf ||= requestAnimationFrame(update));
-		update();
-		window.addEventListener('scroll', onScroll, { passive: true });
-		window.addEventListener('resize', onScroll);
-		return () => {
-			cancelAnimationFrame(raf);
-			window.removeEventListener('scroll', onScroll);
-			window.removeEventListener('resize', onScroll);
-		};
-	});
-
-	// Leaving the page, the header goes back to its own ways.
-	$effect(() => () => (ui.homeMark = 'hidden'));
-
 	// <html> flag: the SP header reads in difference over white and film.
 	$effect(() => {
 		document.documentElement.classList.add('is-top');
@@ -272,16 +176,7 @@
 	<Opening slides={data.slides} />
 {/if}
 
-<h1
-	class="hero"
-	class:is-lifted={lifted}
-	class:is-short={isShort}
-	class:is-handed={ui.homeMark !== 'hidden'}
-	aria-label={BRAND}
-	bind:this={hero}
->
-	<div class="hero-mark" class:is-shown={shown}><Wordmark /></div>
-</h1>
+<h1 class="sr-only">{BRAND}</h1>
 
 {#if FILM_ON}
 	<section class="film" aria-label="Works film" bind:this={film} use:parallax>
@@ -289,7 +184,7 @@
 	</section>
 {/if}
 
-<!-- Room under the logotype; the statement itself is the manifesto below. -->
+<!-- Room at the top; the statement itself is the manifesto below. -->
 <section class="statement" aria-hidden="true"></section>
 
 <section class="works" aria-labelledby="home-works">
@@ -424,81 +319,6 @@
 		}
 	}
 
-	/* The first screen: the logotype (gutter to gutter), the statement right
-	   under it, and the first work from half the screen down. The logotype
-	   sits and sticks where the header's wordmark does, shrinking to its
-	   size in place: --stick is that wordmark's top, measured (the
-	   fallback is about it). */
-	.hero {
-		--safe-top: env(safe-area-inset-top, 0px);
-		--intro-top: var(--stick, calc(21.5px + var(--safe-top)));
-		position: sticky;
-		top: var(--intro-top);
-		z-index: 2;
-		margin-top: var(--intro-top);
-		padding: 0 var(--gutter);
-		pointer-events: none;
-	}
-
-	/* Shrinks about its top centre (SP: onto the centered mark) or top left
-	   (PC: onto the wordmark at the left of the links). */
-	.hero-mark {
-		transform-origin: 50% 0;
-		transition:
-			opacity 1.2s var(--ease-out),
-			transform 0.4s var(--ease-out);
-	}
-
-	:global(html.js) .hero-mark:not(.is-shown) {
-		opacity: 0;
-	}
-
-	.hero.is-short .hero-mark {
-		transform: scale(var(--mark-scale, 1));
-	}
-
-	@media (min-width: 1024px) {
-		.hero-mark {
-			transform-origin: 0 0;
-		}
-	}
-
-	/* The header's mark is showing in its place. */
-	.hero.is-handed {
-		visibility: hidden;
-	}
-
-	/* Until it has faded in it sits in the middle of the screen, alone; then it
-	   rises, and everything else comes up a little as it appears. */
-	:global(html.js) .hero:not(.is-lifted) {
-		transform: translateY(calc(50vh - var(--intro-top) - 50%));
-		transform: translateY(calc(50svh - var(--intro-top) - 50%));
-	}
-
-	:global(html.js) .hero:not(.is-lifted) ~ section {
-		opacity: 0;
-		transform: translateY(40px);
-		pointer-events: none;
-	}
-
-	/* The rise gathers speed and settles softly; once the logotype has
-	   passed, the statement follows it up, then the works. */
-	@media (prefers-reduced-motion: no-preference) {
-		.hero {
-			transition: transform 1.6s var(--ease-silk);
-		}
-
-		.hero ~ section {
-			transition:
-				opacity 1.4s var(--ease-out) 1.05s,
-				transform 1.6s var(--ease-out) 1.05s;
-		}
-
-		.hero ~ .statement {
-			transition-delay: 0.9s;
-		}
-	}
-
 	/* The film, a screen tall; its picture is taller than the frame by the
 	   parallax travel on each side and moves within it. */
 	.film {
@@ -519,11 +339,10 @@
 		will-change: transform;
 	}
 
-	/* Fills what is left of the first half. Above it: --intro-top and the
-	   logotype (734 / 7541 = 0.0973 of its width). */
+	/* The first half of the screen, empty: the works start from its middle. */
 	.statement {
-		min-height: calc(50vh - 21.5px - (100vw - 2 * var(--gutter)) * 0.0973);
-		min-height: calc(50svh - 21.5px - (100vw - 2 * var(--gutter)) * 0.0973);
+		min-height: 50vh;
+		min-height: 50svh;
 		padding: 28px var(--gutter) 24px;
 	}
 
@@ -801,13 +620,7 @@
 			height: 100dvh;
 		}
 
-		.hero {
-			--intro-top: var(--stick, calc(21px + var(--safe-top) - (100vw - 2 * var(--gutter)) * 0.0121));
-		}
-
 		.statement {
-			min-height: calc(50vh - 21px - (100vw - 2 * var(--gutter)) * 0.0973);
-			min-height: calc(50svh - 21px - (100vw - 2 * var(--gutter)) * 0.0973);
 			padding-block: 32px;
 		}
 

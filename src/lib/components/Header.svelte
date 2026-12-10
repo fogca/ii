@@ -22,9 +22,6 @@
 	let hidden = $state(false);
 	let atTop = $state(true);
 
-	// Top page: the large wordmark is the logo at first (see the top page),
-	// so the header shows only once it has shrunk into the header's place.
-	const isHome = $derived(page.url.pathname === '/');
 
 	onMount(() => {
 		let lastY = window.scrollY;
@@ -58,8 +55,6 @@
 	class:is-entered={ui.entered}
 	class:is-hidden={hidden && !ui.menuOpen}
 	class:is-menu-open={ui.menuOpen}
-	class:is-home={isHome}
-	class:is-away={isHome && ui.homeMark === 'hidden' && !ui.menuOpen}
 >
 	<button
 		class="menu-btn"
@@ -80,8 +75,7 @@
 	{#each [{ side: 'left', links: LEFT_LINKS }, { side: 'right', links: RIGHT_LINKS }] as group (group.side)}
 		<nav class="links links--{group.side}" aria-label={group.side === 'left' ? 'Works' : 'Site'}>
 			{#if group.side === 'left'}
-				<!-- data-wordmark-target: the top page shrinks its large wordmark onto it. -->
-				<a class="wordmark" href="/" aria-label="Studio PARADISE" data-wordmark-target><Wordmark /></a>
+				<a class="wordmark" href="/" aria-label="Studio PARADISE"><Wordmark /></a>
 			{/if}
 			{#each group.links as link (link.label)}
 				{#if link.external}
@@ -98,7 +92,6 @@
 		href="/"
 		aria-label="Studio PARADISE"
 		aria-current={page.url.pathname === '/' ? 'page' : undefined}
-		data-wordmark-target
 	>
 		<Wordmark />
 	</a>
@@ -107,15 +100,15 @@
 <style>
 	/* SP geometry (Figma 113:516): lines 40 × 1.5px, 8px apart, the top
 	   stroke's ink at y=23.5 (Figma's group box y=25 is the stroke's lower
-	   edge). The mark is the Studio Paradise wordmark, centered, its ink
-	   box level with the menu lines' middle. */
+	   edge). The mark is the Studio PARADISE wordmark (text, --mark-fs),
+	   centered on the menu lines' middle. */
 	.Header {
 		--btn-w: 40px;
 		--btn-gap: 8px; /* distance between the two line centers */
 		--btn-x: 20px;
 		--btn-y: 23.5px;
-		--mark-w: 110px;
-		--mark-y: 21.5px;
+		--mark-fs: 24px;
+		--mark-y: 16px;
 		--angle: 15deg; /* Figma II_Menu close icon: 57.96 × 15.53 from a 60px line */
 		/* Where the X crosses, as an offset of the top line (SP: midway —
 		   no SP menu frame exists; PC: Figma 109:406 crosses at y≈20.25). */
@@ -154,24 +147,6 @@
 
 	.is-hidden .menu-btn {
 		transform: translateY(calc(-100% - var(--btn-y)));
-	}
-
-	/* Top page: nothing until the large wordmark has shrunk into the
-	   header's, which then stays (it does not tuck away) and swaps in
-	   without a fade (PC: with the links beside it). */
-	.is-home :is(.mark, .links) {
-		transition:
-			opacity 0.15s linear,
-			transform 0.6s var(--ease-out);
-	}
-
-	.is-home.is-hidden:not(.is-menu-open) .mark {
-		transform: translateX(-50%);
-	}
-
-	:global(html.js) .Header.is-away :is(.menu-btn, .mark, .links) {
-		opacity: 0;
-		visibility: hidden;
 	}
 
 	/* Hit area is 44px+; the drawn lines keep their Figma position. */
@@ -225,7 +200,7 @@
 		top: calc(var(--mark-y) + env(safe-area-inset-top, 0px));
 		left: 50%;
 		z-index: calc(var(--z-menu) + 2);
-		width: var(--mark-w);
+		font-size: var(--mark-fs);
 		transform: translateX(-50%);
 		/* Black over photographs too, as drawn in Figma (a difference blend
 		   was tried — it keeps the mark visible on dark images but tints it
@@ -247,7 +222,6 @@
 			--btn-w: 60px;
 			--btn-gap: 11px;
 			--btn-y: 18.5px;
-			--wordmark-w: 220px;
 			--links-y: 18px;
 			--links-gap: 40px;
 			--x-shift: 1px;
@@ -277,7 +251,7 @@
 			gap: var(--links-gap);
 			top: calc(var(--links-y) + env(safe-area-inset-top, 0px));
 			z-index: var(--z-header);
-			font-size: 16px;
+			font-size: 24px;
 			font-weight: var(--fw-regular);
 			line-height: 1;
 			color: var(--color-text);
@@ -289,9 +263,6 @@
 			align-items: baseline;
 		}
 
-		.wordmark {
-			width: var(--wordmark-w);
-		}
 
 		.links--right {
 			right: var(--gutter);
