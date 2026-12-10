@@ -81,7 +81,7 @@
 		<nav class="links links--{group.side}" aria-label={group.side === 'left' ? 'Works' : 'Site'}>
 			{#if group.side === 'left'}
 				<!-- data-wordmark-target: the top page shrinks its large wordmark onto it. -->
-				<a class="wordmark" href="/" aria-label="Studio Paradise" data-wordmark-target><Wordmark /></a>
+				<a class="wordmark" href="/" aria-label="Studio PARADISE" data-wordmark-target><Wordmark /></a>
 			{/if}
 			{#each group.links as link (link.label)}
 				{#if link.external}
@@ -96,7 +96,7 @@
 	<a
 		class="mark"
 		href="/"
-		aria-label="Studio Paradise"
+		aria-label="Studio PARADISE"
 		aria-current={page.url.pathname === '/' ? 'page' : undefined}
 		data-wordmark-target
 	>
@@ -247,7 +247,7 @@
 			--btn-w: 60px;
 			--btn-gap: 11px;
 			--btn-y: 18.5px;
-			--wordmark-w: 120px;
+			--wordmark-w: 220px;
 			--links-y: 18px;
 			--links-gap: 40px;
 			--x-shift: 1px;

@@ -27,7 +27,7 @@
 
 	// The wordmark fades in at the middle of the screen; once it is in
 	// (greeted), the first screen eases up to half a screen.
-	const BRAND = 'Studio Paradise';
+	const BRAND = 'Studio PARADISE';
 	const FADE_DELAY_MS = 300;
 	const FADE_MS = 1200; // = .hero-mark's opacity transition below
 	let shown = $state(false);
@@ -520,10 +520,10 @@
 	}
 
 	/* Fills what is left of the first half. Above it: --intro-top and the
-	   logotype (733 / 6679 = 0.1097 of its width). */
+	   logotype (734 / 7541 = 0.0973 of its width). */
 	.statement {
-		min-height: calc(50vh - 21.5px - (100vw - 2 * var(--gutter)) * 0.1097);
-		min-height: calc(50svh - 21.5px - (100vw - 2 * var(--gutter)) * 0.1097);
+		min-height: calc(50vh - 21.5px - (100vw - 2 * var(--gutter)) * 0.0973);
+		min-height: calc(50svh - 21.5px - (100vw - 2 * var(--gutter)) * 0.0973);
 		padding: 28px var(--gutter) 24px;
 	}
 
@@ -806,8 +806,8 @@
 		}
 
 		.statement {
-			min-height: calc(50vh - 21px - (100vw - 2 * var(--gutter)) * 0.1097);
-			min-height: calc(50svh - 21px - (100vw - 2 * var(--gutter)) * 0.1097);
+			min-height: calc(50vh - 21px - (100vw - 2 * var(--gutter)) * 0.0973);
+			min-height: calc(50svh - 21px - (100vw - 2 * var(--gutter)) * 0.0973);
 			padding-block: 32px;
 		}
 
@@ -816,13 +816,13 @@
 		}
 
 		.manifesto .big {
-			font-size: 5.2vw;
+			font-size: 48px;
 		}
 
 		.manifesto .small {
-			max-width: 720px;
-			margin-top: 80px;
-			font-size: 18px;
+			max-width: max-content;
+			margin-top: 40px;
+			font-size: 24px;
 		}
 
 		.works .head {
