@@ -1,22 +1,15 @@
-<!-- The Studio PARADISE wordmark, set as live text in TF Maxa (Maxica):
-     "Studio" at 35 Light, "PARADISE" at 55 Medium. Size and color come
-     from the parent (font-size, color). The outlined artwork lives in
+<!-- The Studio PARADISE wordmark, set as live text in PARADISE Sans
+     Regular (wght 400). Size and color come from the parent (font-size,
+     color). The earlier Maxa artwork lives in
      Projects/brands/studio-paradise/logo. -->
-<span class="Wordmark" lang="en"><span class="light">Studio</span> <span class="medium">PARADISE</span></span>
+<span class="Wordmark" lang="en">Studio PARADISE</span>
 
 <style>
 	.Wordmark {
 		display: inline-block;
-		font-family: 'Maxica', var(--font-en);
+		font-family: 'PARADISE Sans', var(--font-en);
+		font-variation-settings: 'wght' 400;
 		line-height: 1;
 		white-space: nowrap;
-	}
-
-	.light {
-		font-variation-settings: 'wght' 350;
-	}
-
-	.medium {
-		font-variation-settings: 'wght' 550;
 	}
 </style>

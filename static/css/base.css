@@ -89,6 +89,16 @@
 	font-display: swap;
 }
 
+/* PARADISE Sans VF52 (wght 100–900, Regular = 400): the studio wordmark
+   face (Wordmark.svelte). The file's internal name is still Gigi Sans. */
+@font-face {
+	font-family: 'PARADISE Sans';
+	src: url('/fonts/ParadiseSans-VF52.woff2?v=52') format('woff2-variations');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 @font-face {
 	font-family: 'Humorist';
 	src: url('/fonts/Humorist-VF59.woff2?v=59') format('woff2-variations');
