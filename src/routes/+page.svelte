@@ -662,6 +662,26 @@
 			aspect-ratio: 1;
 		}
 
+		/* A big left card with only the two small ones after it (the grid
+		   ends there): one row tall, so the last row ends level. */
+		.works .grid > li:nth-child(6n + 1):nth-last-child(3) {
+			grid-row: span 1;
+			align-self: stretch;
+		}
+
+		.works .grid > li:nth-child(6n + 1):nth-last-child(3) :is(.card, .thumb) {
+			position: relative;
+			height: 100%;
+		}
+
+		/* Out of the flow, so the visual's own ratio does not size the row. */
+		.works .grid > li:nth-child(6n + 1):nth-last-child(3) .thumb :global(.Media) {
+			position: absolute;
+			inset: 0;
+			aspect-ratio: auto;
+			height: 100%;
+		}
+
 		.services-heading {
 			font-size: 40px;
 			line-height: 1.35;
