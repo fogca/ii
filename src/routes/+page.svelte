@@ -13,8 +13,8 @@
 
 	// Top, from the top down: room for the header (the wordmark is the
 	// header's own) ·
-	// nine works as a grid from half the screen down (SP squares; PC each at
-	// its own ratio) · the services · the process (the footer then invites
+	// nine works as a grid from half the screen down (squares: SP rows of 1 · 2; PC four
+	// columns, a 2 × 2 card every third) · the services · the process (the footer then invites
 	// contact). The works' film (TopReel) is off for now (FILM_ON).
 	// The statement and services are About's own copy (lib/content/about).
 	// The opening is off for now (OPENING in lib/js/site).
@@ -165,10 +165,10 @@
 		};
 	}
 
-	// SP crops every card to a square, so a landscape visual needs a source
+	// Every card is cropped to a square, so a landscape visual needs a source
 	// wider than its tile (the big tiles are every third one).
-	const CARD_SIZES = '(min-width: 1024px) 33vw, 75vw';
-	const BIG_CARD_SIZES = '(min-width: 1024px) 33vw, 160vw';
+	const CARD_SIZES = '(min-width: 1024px) 25vw, 75vw';
+	const BIG_CARD_SIZES = '(min-width: 1024px) 50vw, 160vw';
 	const FILM_SIZES = '(min-width: 1024px) 25vw, 100vw';
 </script>
 
@@ -643,9 +643,23 @@
 			line-height: 1.2;
 		}
 
+		/* Four columns of squares (as Takram's top): every sixth card from
+		   the first and the fourth is a 2 × 2 square — big left with two
+		   small at its right, then big right with two small at its left;
+		   the dense flow fills the holes. Visuals are cropped to fill. */
 		.grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-auto-flow: dense;
 			gap: 10px;
+		}
+
+		.works .grid > li:is(:nth-child(6n + 1), :nth-child(6n + 4)) {
+			grid-column: span 2;
+			grid-row: span 2;
+		}
+
+		.works .thumb :global(.Media) {
+			aspect-ratio: 1;
 		}
 
 		.services-heading {
