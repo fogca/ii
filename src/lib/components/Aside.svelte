@@ -80,6 +80,8 @@
 		   "MOKUSEKI / FURNITURE"); CMS titles have no break of their own, so
 		   a ~9-character measure + balance reproduces that. */
 		max-width: 9.6em;
+		/* The project title is set in Humorist, not the site's Maxa. */
+		font-family: 'Humorist', var(--font-en);
 		font-weight: var(--fw-medium);
 		line-height: 1.15; /* over :lang(ja)'s 1.8, which the page's language sets */
 		white-space: pre-line;
