@@ -109,6 +109,9 @@
 		width: var(--w-sp);
 		height: var(--hh-sp, auto);
 		aspect-ratio: var(--ar-sp);
+		/* WebKit otherwise grows the box to its image's own height (a pixel or
+		   more past the CMS ratio), eating the gap below — card by card. */
+		min-height: 0;
 		overflow: clip;
 	}
 
