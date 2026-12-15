@@ -2,7 +2,7 @@
 	import { ABOUT } from '$lib/content/about';
 	import { reveal } from '$lib/actions/reveal';
 
-	const NAME = 'Isobe Institute, Inc.';
+	const NAME = 'isobe institute, inc.';
 	const FIT_PROBE = 100; // px: the size the name is measured at
 
 	/** Sets the name as large as the page's width allows, on one line. */
