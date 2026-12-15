@@ -1,5 +1,5 @@
 <script lang="ts">
-	import DomainMark from './DomainMark.svelte';
+	import Wordmark from './Wordmark.svelte';
 	import LangSwitch from './LangSwitch.svelte';
 	import { CONTACT_URL, COPYRIGHT, INSTAGRAM, LEGAL_LINKS, NAV_LINKS } from '$lib/js/site';
 
@@ -21,7 +21,7 @@
 <footer class="SiteFooter" class:sp={!pc} {inert}>
 	<div class="grid">
 		<div class="col brand">
-			<a class="logo" href="/" aria-label="ii-ii.co"><DomainMark /></a>
+			<a class="logo" href="/" aria-label="ii inc."><Wordmark /></a>
 			<p class="note">
 				<span class="x-en" lang="en">A creative institute for design and craft.<br />Tokyo, Japan.</span><span
 					class="x-ja"
@@ -100,7 +100,7 @@
 
 	.logo {
 		display: block;
-		width: 160px;
+		font-size: 40px;
 	}
 
 	.note,
@@ -168,7 +168,7 @@
 		}
 
 		.logo {
-			width: 200px;
+			font-size: 48px;
 		}
 
 		.bottom {

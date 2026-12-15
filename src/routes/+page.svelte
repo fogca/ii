@@ -21,7 +21,7 @@
 	const [INTRO, SERVICES] = ABOUT;
 	const PARALLAX = 0.1; // the film travels ±10% of its height against the page
 
-	const BRAND = 'Studio PARADISE';
+	const BRAND = 'ii inc.';
 	let film = $state<HTMLElement>();
 
 	// PC: between the top and the film's top the page moves

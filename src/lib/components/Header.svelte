@@ -78,7 +78,7 @@
 	{#each [{ side: 'left', links: LEFT_LINKS }, { side: 'right', links: RIGHT_LINKS }] as group (group.side)}
 		<nav class="links links--{group.side}" aria-label={group.side === 'left' ? 'Works' : 'Site'}>
 			{#if group.side === 'left'}
-				<a class="wordmark" href="/" aria-label="Studio PARADISE"><Wordmark /></a>
+				<a class="wordmark" href="/" aria-label="ii inc."><Wordmark /></a>
 			{/if}
 			{#each group.links as link (link.label)}
 				{#if link.external}
@@ -93,7 +93,7 @@
 	<a
 		class="mark"
 		href="/"
-		aria-label="Studio PARADISE"
+		aria-label="ii inc."
 		aria-current={page.url.pathname === '/' ? 'page' : undefined}
 	>
 		<Wordmark />
@@ -103,7 +103,7 @@
 <style>
 	/* SP geometry (Figma 113:516): lines 40 × 1.5px, 8px apart, the top
 	   stroke's ink at y=23.5 (Figma's group box y=25 is the stroke's lower
-	   edge). The mark is the Studio PARADISE wordmark (text, --mark-fs),
+	   edge). The mark is the "ii inc." wordmark (text, --mark-fs),
 	   centered on the menu lines' middle. */
 	.Header {
 		--btn-w: 40px;

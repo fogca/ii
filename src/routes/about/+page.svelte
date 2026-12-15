@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ABOUT } from '$lib/content/about';
-	import InstituteMark from '$lib/components/InstituteMark.svelte';
+	import TypedMark from '$lib/components/TypedMark.svelte';
 	import { reveal } from '$lib/actions/reveal';
 
 	// Photo hidden for now (2026-09-30) — a new image will be added later.
@@ -39,7 +39,7 @@
 </script>
 
 <article class="About">
-	<h1 class="film"><InstituteMark typewriter /></h1>
+	<h1 class="film"><TypedMark typewriter /></h1>
 
 	{#if SHOW_PHOTO}
 		<figure class="photo">

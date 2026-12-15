@@ -2,8 +2,7 @@
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
-	import Logo from './Logo.svelte';
-	import DomainMark from './DomainMark.svelte';
+	import Wordmark from './Wordmark.svelte';
 	import LangSwitch from './LangSwitch.svelte';
 	import { ui } from '$lib/state/ui.svelte';
 	import { imgOpt, imgSrcset } from '$lib/js/img';
@@ -69,8 +68,8 @@
 			<p class="lang t-eyebrow" style="--i: {LINKS.length}"><LangSwitch /></p>
 		</nav>
 
-		<a class="mark" href="/" aria-label="II — Design Creation" tabindex="-1">
-			<Logo sizes="95px" />
+		<a class="mark" href="/" aria-label="ii inc." tabindex="-1">
+			<Wordmark />
 		</a>
 
 		{#if features.length}
@@ -92,7 +91,7 @@
 			</ul>
 		{/if}
 
-		<div class="domain"><DomainMark /></div>
+		<div class="domain"><Wordmark /></div>
 
 		<div class="foot t-meta" style="--i: {LINKS.length + 1}">
 			<a href={INSTAGRAM.url} target="_blank" rel="noopener">{INSTAGRAM.handle}</a>
@@ -190,15 +189,19 @@
 		transition-delay: calc(0.35s + var(--i) * 0.06s);
 	}
 
-	/* ii-ii.co: each glyph rises out of the wordmark's own box (the svg
-	   clips to its viewBox), left to right — as the foundry site's opening
-	   logo. translateY is in viewBox units: 8.5 clears the box. */
-	.domain :global(.DomainMark path) {
-		transform: translateY(8.5px);
+	/* The wordmark rises out of its own box as the sheet opens (the box
+	   clips it). */
+	.domain {
+		overflow: clip;
+		font-size: 40vw;
+	}
+
+	.domain :global(.Wordmark) {
+		transform: translateY(110%);
 		transition: transform 0.4s var(--ease-out);
 	}
 
-	.is-open .domain :global(.DomainMark path) {
+	.is-open .domain :global(.Wordmark) {
 		transform: none;
 		transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 		transition-delay: calc(0.5s + var(--i) * 60ms);
@@ -232,6 +235,7 @@
 	   block, both at the bottom of the sheet. */
 	.domain {
 		margin-top: auto;
+		margin-bottom: 0;
 		padding-top: 40px;
 	}
 
@@ -287,7 +291,7 @@
 			position: absolute;
 			top: 37px;
 			right: 32px;
-			width: 94.9px;
+			font-size: 40px;
 			color: var(--color-text);
 		}
 

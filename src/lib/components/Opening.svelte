@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { imgOpt, imgSrcset } from '$lib/js/img';
-	import InstituteMark from './InstituteMark.svelte';
+	import TypedMark from './TypedMark.svelte';
 	import { ui } from '$lib/state/ui.svelte';
 	import type { Media } from '$lib/js/works';
 
@@ -212,7 +212,7 @@
 			<div class="frame frame--black" bind:this={blackEl}>
 				{#if typing}
 					<div class="type">
-						<InstituteMark typewriter speed={TYPE_SPEED} onDone={() => tl?.play()} />
+						<TypedMark typewriter speed={TYPE_SPEED} onDone={() => tl?.play()} />
 					</div>
 				{/if}
 			</div>
