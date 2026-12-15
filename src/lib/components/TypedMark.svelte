@@ -128,7 +128,7 @@
 	.line {
 		display: block;
 		font-family: 'PARADISE Flare', var(--font-en);
-		font-variation-settings: 'wght' 400;
+		font-variation-settings: 'wght' 300;
 		font-size: 13cqw;
 		line-height: 1.2;
 		text-align: center;
