@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import Wordmark from './Wordmark.svelte';
+	import CrowdMark from './CrowdMark.svelte';
 	import { ui } from '$lib/state/ui.svelte';
 	import { NAV_LINKS } from '$lib/js/site';
 
@@ -96,7 +97,7 @@
 		aria-label="ii inc."
 		aria-current={page.url.pathname === '/' ? 'page' : undefined}
 	>
-		<Wordmark />
+		<CrowdMark />
 	</a>
 </header>
 
